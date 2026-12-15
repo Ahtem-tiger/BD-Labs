@@ -8,6 +8,7 @@ app.get('/health', async (req, res, next) => {
     res.json({ status: 'ok', models: Object.keys(db.sequelize.models) });
   } catch (error) { next(error); }
 });
+app.use('/api', require('./routes/queries'));
 app.use('/api', require('./routes/crud'));
 app.use((err, req, res, next) => {
   const status = err.status || (/Constraint/.test(err.name) ? 409 :
