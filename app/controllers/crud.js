@@ -12,7 +12,7 @@ module.exports = function controller(model) {
   }
   function fields(body, create) {
     return Object.keys(model.rawAttributes).filter(k =>
-      Object.hasOwn(body, k) && !['createdAt', 'updatedAt'].includes(k) &&
+      (create || Object.hasOwn(body, k)) && !['createdAt', 'updatedAt'].includes(k) &&
       (!keys.includes(k) || (create && !model.rawAttributes[k].autoIncrement)));
   }
   return {
