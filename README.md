@@ -17,3 +17,8 @@
 Через movie_genres у фильма может быть несколько жанров и наоборот.
 Повторные подписки зрителя на тариф различаются по subscription_id.
 Проверка ограничений в psql — `\i sql/keys.sql`.
+
+## ЛР 11. CRUD
+GET /api показывает имена ресурсов. GET и POST работают с коллекцией,
+GET, PATCH, PUT и DELETE — с записью по ключу. Пример для составного ключа
+— /api/movie-genres/1/2. Для JSON нужен Content-Type application/json.
