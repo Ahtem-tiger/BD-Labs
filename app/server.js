@@ -2,6 +2,30 @@ const app = require('express')();
 const db = require('./models');
 const port = Number(process.env.PORT || 8080);
 app.use(require('express').json());
+
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsdoc = require('swagger-jsdoc');
+const { paths, schemas } = require('./docs/resources');
+
+const spec = swaggerJsdoc({
+  failOnErrors: true,
+  definition: {
+    openapi: '3.0.3',
+    info: {
+      title: 'Интернет-кинотеатр',
+      version: '1.0.0',
+      description: 'Каталог фильмов, подписки и история просмотров'
+    },
+    servers: [{ url: '/' }],
+    paths, components: { schemas }
+  },
+  apis: [__dirname + '/routes/*.js']
+});
+app.get('/openapi.json', (req, res) => res.json(spec));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec, {
+  swaggerOptions: { displayRequestDuration: true }
+}));
+
 app.get('/health', async (req, res, next) => {
   try {
     await db.sequelize.authenticate();
